@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEONVERSE | Future in Focus</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Comfortaa',cursive,'Comic Sans MS',sans-serif;
+  background:#050505;
+  color:#e8e8e8;
+  overflow-x:hidden;
+  font-size:16px;
+}
+
+.slideshow{
+  position:fixed;top:0;left:0;width:100%;height:100vh;z-index:-2;overflow:hidden;
+}
+.slideshow div{
+  position:absolute;width:100%;height:100%;
+  background-size:cover;background-position:center;
+  animation:slide 36s infinite;opacity:0;
+  transition:opacity 1.5s ease-in-out;
+  filter:brightness(0.85);
+}
+.slideshow div:nth-child(1){background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1800&q=80');animation-delay:0s;}
+.slideshow div:nth-child(2){background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=80');animation-delay:6s;}
+.slideshow div:nth-child(3){background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1800&q=80');animation-delay:12s;}
+.slideshow div:nth-child(4){background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800&q=80');animation-delay:18s;}
+.slideshow div:nth-child(5){background-image:url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1800&q=80');animation-delay:24s;}
+.slideshow div:nth-child(6){background-image:url('https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=1800&q=80');animation-delay:30s;}
+@keyframes slide{
+  0%,100%{opacity:0;}
+  5%,20%{opacity:1;}
+}
+
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 70px;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(10px);
+  transition:opacity .4s ease,transform .4s ease;
+  z-index:99;
+}
+nav.hide{opacity:0;transform:translateY(-100%);}
+nav h1{
+  font-family:'Fredoka',cursive,'Comic Sans MS',sans-serif;
+  font-weight:700;
+  color:#00ffff;
+  font-size:2.1rem;
+  letter-spacing:1px;
+}
+nav ul{display:flex;gap:35px;list-style:none;}
+nav ul li a{
+  text-decoration:none;color:#d3d3d3;font-weight:500;transition:.3s;font-size:1.1rem;
+}
+nav ul li a:hover{color:#00ffff;text-shadow:0 0 8px #00ffff;}
+
+.hero{
+  height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  background:rgba(0,0,0,0.3);backdrop-filter:blur(5px);
+}
+.hero h1{
+  font-family:'Fredoka',cursive,'Comic Sans MS',sans-serif;
+  font-size:4rem;
+  font-weight:700;
+  background:linear-gradient(90deg,#00b3ff,#b700ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:2px;
+}
+.hero p{
+  width:70%;margin:25px auto;font-size:1.3rem;color:#ccc;line-height:1.7;
+}
+.hero button{
+  background:linear-gradient(90deg,#00b3ff,#b700ff);
+  border:none;color:#fff;
+  padding:14px 45px;border-radius:40px;
+  font-size:1.1rem;font-weight:600;
+  cursor:pointer;transition:.3s;
+}
+.hero button:hover{transform:scale(1.05);box-shadow:0 0 18px #00ffff;}
+
+section{
+  padding:90px 10%;
+  text-align:center;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(5px);
+}
+section h2{
+  font-family:'Fredoka',cursive,'Comic Sans MS',sans-serif;
+  font-size:2.4rem;font-weight:600;color:#00ffff;margin-bottom:25px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:35px;
+  margin-top:40px;
+}
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:15px;
+  padding:25px;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 15px rgba(0,255,255,.2);}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:15px;}
+.card h3{color:#00ffff;font-weight:600;margin-bottom:8px;font-size:1.2rem;}
+.card p{color:#aaa;font-size:1.05rem;line-height:1.6;}
+
+.contact{
+  background:rgba(0,0,0,0.4);backdrop-filter:blur(8px);
+  padding:100px 10%;
+}
+.contact p{width:65%;margin:18px auto;color:#ccc;font-size:1.15rem;line-height:1.6;}
+.contact button{background:linear-gradient(90deg,#00b3ff,#b700ff);border:none;color:#fff;border-radius:30px;padding:14px 40px;font-weight:600;cursor:pointer;transition:.3s;font-size:1.1rem;}
+.contact button:hover{transform:translateY(-4px);box-shadow:0 0 15px #00ffff;}
+
+footer{
+  position:fixed;bottom:0;left:0;width:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(8px);
+  color:#999;text-align:center;
+  padding:12px 10px;
+  font-size:.9rem;
+  border-top:1px solid rgba(255,255,255,0.1);
+  transition:opacity .4s ease,transform .4s ease;
+}
+footer.hide{opacity:0;transform:translateY(100%);}
+footer .links a{color:#00ffff;text-decoration:none;margin:0 8px;transition:.3s;}
+footer .links a:hover{text-shadow:0 0 5px #00ffff;}
+
+@media(max-width:700px){
+  nav{padding:15px 25px;}
+  .hero h1{font-size:2.4rem;}
+  .hero p{width:85%;}
+}
+</style>
+</head>
+<body>
+
+<div class="slideshow">
+  <div></div><div></div><div></div><div></div><div></div><div></div>
+</div>
+
+<nav id="navbar">
+  <h1><a href="#top" style="text-decoration:none;color:#00ffff;">NEONVERSE</a></h1>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#domains">Domains</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <h1>NEONVERSE</h1>
+  <p>Where intelligence meets imagination — redefining the boundaries of AI, robotics, and quantum cognition. We're not just building technology; we're crafting the future of human-machine collaboration.</p>
+  <a href="#domains"><button>Enter the Future</button></a>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    NEONVERSE engineers intelligence that adapts, evolves, and coexists. We're bridging consciousness and computation, where algorithms feel, and systems learn the art of being human. Our mission is to create technology that doesn't just process information—it understands context, emotion, and purpose.
+  </p>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    Founded on the principle that technology should enhance humanity rather than replace it, we bring together researchers, engineers, and visionaries from diverse fields. Our multidisciplinary approach combines neuroscience, quantum physics, computer science, and philosophy to create systems that don't just compute—they understand. We believe in ethical AI development that prioritizes transparency, accountability, and human welfare.
+  </p>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    At NEONVERSE, we believe the future of AI lies not in cold, detached logic, but in systems that can collaborate, empathize, and grow alongside us. Every project we undertake is designed with ethical considerations at its core, ensuring that our innovations serve the greater good. We're committed to developing AI that respects privacy, promotes inclusivity, and empowers communities worldwide.
+  </p>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    From our state-of-the-art research facilities to our global network of partners, we're building the infrastructure for tomorrow's intelligent systems. Our team includes AI researchers, roboticists, quantum computing specialists, and cognitive scientists—all united by a shared vision of a smarter, more connected future. We collaborate with leading universities, research institutions, and industry pioneers to push the boundaries of what's possible.
+  </p>
+  <p style="width:70%;margin:auto;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    With offices across five continents and a diverse team of over 500 innovators, NEONVERSE is at the forefront of the AI revolution. We've published groundbreaking research, filed numerous patents, and deployed solutions that impact millions of lives. But we're just getting started—the best is yet to come.
+  </p>
+</section>
+
+<section id="vision">
+  <h2>Our Vision</h2>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    To create a harmonious coexistence between humans and machines. We envision a future where AI isn't cold logic but collaborative art — where every line of code reflects creativity, empathy, and purpose. Our vision is bold: to build intelligent systems that enhance human potential while preserving what makes us uniquely human.
+  </p>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    We're working toward a world where artificial intelligence augments human capability without diminishing human agency. Our vision extends beyond mere automation—we're creating intelligent partners that understand context, nuance, and emotion. Imagine AI assistants that truly comprehend your goals, robots that work seamlessly alongside humans, and systems that adapt to individual learning styles and preferences.
+  </p>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    The next generation of technology will be defined not by processing power alone, but by its ability to integrate seamlessly into human life. We envision AI systems that adapt to individual needs, learn from interaction, and contribute meaningfully to solving humanity's greatest challenges—from climate change to healthcare, education to exploration. These systems will be invisible yet indispensable, working behind the scenes to make life better for everyone.
+  </p>
+  <p style="width:70%;margin:auto auto 30px;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    Through quantum computing, advanced robotics, and cognitive architectures, we're laying the groundwork for a future where technology amplifies the best of human potential. This is more than innovation—it's evolution guided by intention, wisdom, and hope for what we can achieve together. We see a world where language barriers disappear, where personalized medicine becomes the norm, and where creative expression is enhanced by intelligent tools.
+  </p>
+  <p style="width:70%;margin:auto;color:#ccc;font-size:1.15rem;line-height:1.9;">
+    Our ultimate goal is to ensure that as artificial intelligence grows more capable, it remains fundamentally aligned with human values and aspirations. We're building not just for today's challenges, but for the opportunities and responsibilities of tomorrow. Join us in shaping a future where technology serves humanity's highest ideals.
+  </p>
+</section>
+
+<section id="domains">
+  <h2>Our Domains</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000&q=80" alt="Artificial Cognition">
+      <h3>Artificial Cognition</h3>
+      <p>AI that perceives beyond code — evolving with empathy, learning with intuition. We're developing systems that don't just process data, but truly understand meaning, context, and human intention through advanced neural architectures.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=1000&q=80" alt="Cyber Robotics">
+      <h3>Cyber Robotics</h3>
+      <p>Human-robot synergy enhancing emotion and mobility through deep learning feedback. Our robots work alongside humans safely and intuitively, learning from every interaction to become more helpful, responsive, and collaborative partners.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1000&q=80" alt="Quantum Systems">
+      <h3>Quantum Infrastructure</h3>
+      <p>Harnessing qubits for limitless computation, where data becomes dimensionless. We're building the quantum systems that will solve problems impossible for classical computers, from drug discovery to climate modeling.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000&q=80" alt="Neural Design">
+      <h3>Neural Design</h3>
+      <p>Designing adaptive networks that create, evolve, and reflect human cognition. Our neural architectures learn continuously, adapting to new challenges and creating emergent solutions that mirror biological intelligence.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1617802690658-1173a812650d?w=1000&q=80" alt="Immersive Worlds">
+      <h3>Immersive Systems</h3>
+      <p>Blending reality and simulation through sensory computing and AI-driven environments. We create experiences that feel real, bridging physical and digital worlds through haptic feedback, spatial audio, and intelligent interaction.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1000&q=80" alt="Data Harmony">
+      <h3>Data Symmetry</h3>
+      <p>Redefining data ecosystems through harmonic machine-learning orchestration. Our platforms ensure data flows seamlessly across systems, maintaining integrity, security, and accessibility while enabling unprecedented insights.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Collaborate With Us</h2>
+  <p>We're seeking innovators, thinkers, and explorers who dare to build the impossible. Join our journey into intelligent evolution and help shape the future of human-machine collaboration.</p>
+  <p>Whether you're a researcher with groundbreaking ideas, a developer passionate about AI, or an organization looking to transform through technology, we want to hear from you. Together, we can create solutions that were once only dreams.</p>
+  <button>Get in Touch</button>
+</section>
+
+<footer id="footer">
+  <div class="links">
+    <a href="#">LinkedIn</a> • <a href="#">Twitter</a> • <a href="#">GitHub</a>
+  </div>
+  <p>© 2025 NEONVERSE Labs — Intelligent by Design</p>
+</footer>
+
+<script>
+let timer;
+const nav=document.getElementById('navbar');
+const foot=document.getElementById('footer');
+function showUI(){
+  nav.classList.remove('hide');
+  foot.classList.remove('hide');
+  clearTimeout(timer);
+  timer=setTimeout(()=>{nav.classList.add('hide');foot.classList.add('hide');},1000);
+}
+document.addEventListener('mousemove',showUI);
+showUI();
+</script>
+
+</body>
+</html>

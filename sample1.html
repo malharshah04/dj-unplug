@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNPLUGGED 2.0 - Welcome to Jurassic Conservation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Creepster&family=Staatliches&family=Rajdhani:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --jp-red: #E30613;
+            --jp-yellow: #FFC300;
+            --jp-orange: #FF6B35;
+            --jungle-black: #000000;
+            --jungle-dark: #0d1b0d;
+            --bright-green: #7ed321;
+            --amber: #FFAE42;
+            --danger-red: #d32f2f;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeOut 1.5s 4s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                pointer-events: none;
+                display: none;
+            }
+        }
+
+        .jp-logo-text {
+            font-family: 'Nosifer', cursive;
+            font-size: 5rem;
+            color: var(--jp-red);
+            text-shadow: 
+                0 0 30px var(--jp-red),
+                5px 5px 0 #000,
+                -2px -2px 0 var(--jp-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .movie-quote {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.5rem;
+            color: var(--jp-yellow);
+            text-align: center;
+            max-width: 700px;
+            padding: 0 2rem;
+            animation: typewriter 3s steps(60) forwards;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Background Layers */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .bg-jungle {
+            background: 
+                linear-gradient(rgba(0,0,0,0.85), rgba(10,27,10,0.9)),
+                url('https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=1920') center/cover fixed;
+        }
+
+        /* Warning System - FIXED: Better visibility */
+        .warning-system {
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .warning-stripe {
+            height: 40px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--jp-yellow) 0px,
+                var(--jp-yellow) 40px,
+                var(--jungle-black) 40px,
+                var(--jungle-black) 80px
+            );
+        }
+
+        .warning-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Staatliches', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            font-weight: bold;
+            /* High contrast text that works on both yellow and black */
+            color: white;
+            text-shadow: 
+                2px 2px 0 var(--jungle-black),
+                -2px -2px 0 var(--jungle-black),
+                2px -2px 0 var(--jungle-black),
+                -2px 2px 0 var(--jungle-black),
+                0 0 10px rgba(0,0,0,0.8);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 4px solid var(--jp-yellow);
+            border-top: 4px solid var(--jp-red);
+            padding: 1rem 2rem;
+            animation: slideDown 1s ease-out 4.5s backwards;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Nosifer', cursive;
+            font-size: 2rem;
+            color: var(--jp-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--bright-green);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 1rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--jp-yellow);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            padding: 10rem 2rem 4rem;
+            background: 
+                linear-gradient(rgba(0,0,0,0.6), rgba(13,27,13,0.8)),
+                url('https://images.unsplash.com/photo-1565008576549-57569a49371d?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            animation: heroEnter 1.5s ease-out 5s backwards;
+        }
+
+        @keyframes heroEnter {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(227, 6, 19, 0.2);
+            border: 3px solid var(--jp-red);
+            border-radius: 50px;
+            padding: 0.5rem 2rem;
+            font-family: 'Staatliches', sans-serif;
+            font-size: 1.2rem;
+            color: var(--jp-yellow);
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Nosifer', cursive;
+            font-size: 7rem;
+            color: var(--jp-red);
+            text-shadow: 
+                0 0 30px var(--jp-red),
+                8px 8px 0 #000,
+                -3px -3px 0 var(--jp-yellow);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 3rem;
+            color: var(--jp-yellow);
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 0 var(--jp-red);
+        }
+
+        .hero-quote {
+            font-family: 'Special Elite', cursive;
+            font-size: 2rem;
+            color: var(--bright-green);
+            margin: 2rem 0;
+            font-style: italic;
+            animation: quoteReveal 2s ease-out 6s backwards;
+        }
+
+        @keyframes quoteReveal {
+            from {
+                opacity: 0;
+                letter-spacing: 20px;
+            }
+            to {
+                opacity: 1;
+                letter-spacing: 2px;
+            }
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            color: #fff;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Danger Box */
+        .danger-box {
+            background: 
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(227, 6, 19, 0.1),
+                    rgba(227, 6, 19, 0.1) 20px,
+                    rgba(255, 195, 0, 0.1) 20px,
+                    rgba(255, 195, 0, 0.1) 40px
+                ),
+                rgba(0, 0, 0, 0.8);
+            border: 5px solid var(--jp-yellow);
+            border-left: 20px solid var(--jp-red);
+            border-right: 20px solid var(--jp-red);
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .danger-text {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            line-height: 1.6;
+            color: var(--jp-yellow);
+            text-align: center;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--jp-red) 0%, var(--danger-red) 100%);
+            color: #fff;
+            padding: 2rem 5rem;
+            font-size: 2rem;
+            font-family: 'Staatliches', sans-serif;
+            letter-spacing: 6px;
+            border: 5px solid var(--jp-yellow);
+            cursor: pointer;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 0 30px rgba(227, 6, 19, 0.6);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.15) rotate(-2deg);
+            border-color: var(--amber);
+            box-shadow: 0 0 60px rgba(227, 6, 19, 1);
+        }
+
+        /* Electric Fence */
+        .electric-fence {
+            height: 8px;
+            background: var(--bright-green);
+            position: relative;
+            margin: 5rem 0;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-bg {
+            background: 
+                linear-gradient(rgba(0,0,0,0.85), rgba(10,27,10,0.85)),
+                url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1920') center/cover;
+            background-attachment: fixed;
+        }
+
+        .section-title {
+            font-family: 'Creepster', cursive;
+            font-size: 5rem;
+            color: var(--jp-yellow);
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 8px;
+        }
+
+        .section-subtitle {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.8rem;
+            color: var(--amber);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-style: italic;
+        }
+
+        /* Movie Quote Boxes */
+        .movie-quote-box {
+            background: rgba(0, 0, 0, 0.8);
+            border-left: 10px solid var(--amber);
+            border-right: 10px solid var(--amber);
+            padding: 2rem 3rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            font-family: 'Special Elite', cursive;
+            font-size: 1.8rem;
+            color: var(--bright-green);
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Enhanced Cards with Images */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: 
+                linear-gradient(rgba(10, 27, 10, 0.95), rgba(26, 61, 26, 0.95));
+            border: 4px solid #2d5a2d;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-25px) scale(1.08);
+            border-color: var(--jp-yellow);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .card-content {
+            padding: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .card-title {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 2.2rem;
+            color: var(--jp-yellow);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .card-text {
+            color: var(--bright-green);
+            line-height: 1.8;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Amber Specimen Container */
+        .amber-specimen {
+            background: rgba(10, 27, 10, 0.9);
+            border: 5px solid var(--amber);
+            border-radius: 30px;
+            padding: 4rem;
+            margin: 4rem auto;
+            max-width: 1000px;
+        }
+
+        .amber-text {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: var(--bright-green);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            padding: 4rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100%;
+            background: var(--bright-green);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-marker {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--amber) 0%, var(--jp-orange) 50%, var(--jp-red) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            flex-shrink: 0;
+            border: 6px solid var(--jp-yellow);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: 
+                linear-gradient(135deg, rgba(10, 27, 10, 0.95), rgba(26, 61, 26, 0.95));
+            border: 4px solid #2d5a2d;
+            border-left: 15px solid var(--bright-green);
+            padding: 3rem;
+        }
+
+        .timeline-title {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 2.5rem;
+            color: var(--jp-yellow);
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+        }
+
+        .timeline-description {
+            color: var(--bright-green);
+            line-height: 1.9;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .timeline-date {
+            color: var(--amber);
+            font-family: 'Staatliches', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Prize Cards */
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 4rem auto;
+        }
+
+        .prize-card {
+            background: 
+                linear-gradient(135deg, rgba(10, 27, 10, 0.95), rgba(26, 61, 26, 0.95));
+            border: 5px solid var(--amber);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            text-align: center;
+            transition: all 0.6s;
+        }
+
+        .prize-card:hover {
+            transform: translateY(-30px) scale(1.1);
+            border-color: var(--jp-yellow);
+        }
+
+        .prize-icon {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+        }
+
+        .prize-rank {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 2rem;
+            color: var(--amber);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .prize-amount {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: var(--jp-yellow);
+            margin: 1.5rem 0;
+        }
+
+        .prize-text {
+            color: var(--bright-green);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Contact Cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: 
+                linear-gradient(135deg, rgba(10, 27, 10, 0.9), rgba(26, 61, 26, 0.9));
+            border: 4px solid #2d5a2d;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.5s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--bright-green);
+        }
+
+        .contact-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-name {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 2rem;
+            color: var(--jp-yellow);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .contact-role {
+            color: var(--amber);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .contact-phone {
+            color: var(--bright-green);
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000;
+            padding: 4rem 2rem;
+            border-top: 5px solid var(--jp-yellow);
+            border-bottom: 5px solid var(--jp-red);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Constant Attention Banner in Footer */
+        .footer-attention {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--jp-yellow) 0px,
+                var(--jp-yellow) 40px,
+                var(--jungle-black) 40px,
+                var(--jungle-black) 80px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-attention-text {
+            font-family: 'Staatliches', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+            /* Same high contrast style as warning text */
+            color: white;
+            text-shadow: 
+                2px 2px 0 var(--jungle-black),
+                -2px -2px 0 var(--jungle-black),
+                2px -2px 0 var(--jungle-black),
+                -2px 2px 0 var(--jungle-black),
+                0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .footer-content {
+            margin-top: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Nosifer', cursive;
+            font-size: 2.5rem;
+            color: var(--jp-red);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--bright-green);
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .footer-link {
+            color: var(--jp-yellow);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                padding-left: 100px;
+            }
+
+            .timeline-marker {
+                position: absolute;
+                left: 0;
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .warning-text,
+            .footer-attention-text {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+                text-shadow: 
+                    1px 1px 0 var(--jungle-black),
+                    -1px -1px 0 var(--jungle-black),
+                    1px -1px 0 var(--jungle-black),
+                    -1px 1px 0 var(--jungle-black);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="jp-logo-text">UNPLUGGED</div>
+        <div class="movie-quote">"Life finds a way..." - Dr. Ian Malcolm</div>
+    </div>
+
+    <!-- Background Layers -->
+    <div class="bg-layer bg-jungle"></div>
+
+    <!-- Warning System - Always Visible with clear text -->
+    <div class="warning-system" style="top: 0;">
+        <div class="warning-stripe">
+            <div class="warning-text">⚠ CAUTION: HIGH INNOVATION ZONE AHEAD ⚠</div>
+        </div>
+    </div>
+    <div class="warning-system" style="bottom: 0;">
+        <div class="warning-stripe">
+            <div class="warning-text">⚠️ URGENT: REGISTRATION CLOSES FEBRUARY 8, 2025 ⚠️</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🦖</span>
+                UNPLUGGED 2.0
+            </a>
+            <ul class="nav-links">
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#prizepool">Prizepool</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://djsceietesf.wordpress.com" target="_blank">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🦕 EST. 2025 - WILDLIFE CONSERVATION INITIATIVE 🦕</div>
+            <h1 class="hero-title">UNPLUGGED 2.0</h1>
+            <p class="hero-subtitle">WILDLIFE CONSERVATION HACKATHON</p>
+            <p class="hero-quote">"Your scientists were so preoccupied with whether they could, they didn't stop to think if they should."</p>
+            <p class="hero-tagline">
+                We did think. We should. And we must.<br>
+                March 8-9, 2025 | DJ Sanghvi College of Engineering, Mumbai
+            </p>
+            <div class="danger-box">
+                <p class="danger-text">
+                    ⚠️ CONTAINMENT BREACH IMMINENT ⚠️<br>
+                    48 HOURS TO SAVE THE SPECIES<br>
+                    REGISTRATION NOW OPEN
+                </p>
+            </div>
+            <a href="https://djsunplugged.vercel.app/" target="_blank" class="cta-button">
+                ENTER THE PARK
+            </a>
+        </div>
+    </section>
+
+    <div class="electric-fence"></div>
+
+    <!-- About Section -->
+    <section class="section section-bg" id="about">
+        <h2 class="section-title">WELCOME TO ISLA NUBLAR</h2>
+        <p class="section-subtitle">"We spared no expense..."</p>
+        
+        <div class="amber-specimen">
+            <p class="amber-text">
+                65 million years ago, dinosaurs walked the Earth. Today, thousands of species face extinction.
+                At UNPLUGGED 2.0, we're not bringing back extinct species—we're preventing extinction.
+                Like the scientists in Jurassic Park extracted DNA from amber, you'll extract solutions from technology.
+                Use AI, IoT, blockchain, and innovation to create systems that protect wildlife, monitor ecosystems,
+                and ensure that "life finds a way" for generations to come.
+            </p>
+        </div>
+
+        <div class="movie-quote-box">
+            God creates dinosaurs. God destroys dinosaurs. God creates man. Man destroys God. Man creates dinosaurs... 
+            <br><br>
+            Let's break the cycle. Man saves nature.
+        </div>
+
+        <div class="electric-fence"></div>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-icon">⏱️</span>
+                    <h3 class="card-title">48 HOURS</h3>
+                    <p class="card-text">Non-stop coding marathon<br>Race against extinction</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-icon">💰</span>
+                    <h3 class="card-title">₹1 LAKH+</h3>
+                    <p class="card-text">Total prize pool<br>Worth fighting for</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-icon">👥</span>
+                    <h3 class="card-title">100+ TEAMS</h3>
+                    <p class="card-text">Best minds compete<br>Only the strong survive</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-icon">🎯</span>
+                    <h3 class="card-title">3 CHALLENGES</h3>
+                    <p class="card-text">Survival of the fittest<br>Adapt or perish</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="electric-fence"></div>
+
+    <!-- Timeline Section -->
+    <section class="section" id="timeline">
+        <h2 class="section-title">EXPEDITION TIMELINE</h2>
+        <p class="section-subtitle">"Hold onto your butts..."</p>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-marker">🌱</div>
+                <div class="timeline-content">
+                    <span class="timeline-date">PHASE 1: DISCOVERY</span>
+                    <h3 class="timeline-title">REGISTRATION & REVELATION</h3>
+                    <p class="timeline-description">
+                        <strong>January 12 - February 8, 2025</strong><br><br>
+                        Welcome to Jurassic Park... er, UNPLUGGED 2.0. Your journey begins here.
+                        Register your team and receive 20% of the problem statement—just enough to get your DNA sequencing started.
+                        The clock is ticking. Nature doesn't wait. Neither should you.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">📊</div>
+                <div class="timeline-content">
+                    <span class="timeline-date">PHASE 2: DOCUMENTATION</span>
+                    <h3 class="timeline-title">PPT PRESENTATION</h3>
+                    <p class="timeline-description">
+                        <strong>Deadline: February 8, 2025</strong><br><br>
+                        "I'll tell you the problem with the scientific power you're using here: it didn't require any discipline to attain it."
+                        Show us your discipline. Submit a research-grade presentation. Prove your solution can work in the real world.
+                        InGen needed investors. You need us to believe in your vision.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">⚡</div>
+                <div class="timeline-content">
+                    <span class="timeline-date">PHASE 3: FIELD TEST</span>
+                    <h3 class="timeline-title">THE FIRST TRIAL</h3>
+                    <p class="timeline-description">
+                        <strong>March 8, 2025 @ 8:00 AM SHARP</strong><br><br>
+                        "Objects in mirror are closer than they appear." The danger is real. The challenge begins.
+                        Shortlisted teams enter the field. You'll face unexpected obstacles—just like the park tour that went wrong.
+                        Your systems will be tested. Failure means extinction. Success means advancing to the final round.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker">🏆</div>
+                <div class="timeline-content">
+                    <span class="timeline-date">PHASE 4: ENDGAME</span>
+                    <h3 class="timeline-title">FINAL DEMONSTRATION</h3>
+                    <p class="timeline-description">
+                        <strong>March 9, 2025</strong><br><br>
+                        "They're moving in herds. They do move in herds!" Present your live demo to expert judges.
+                        This is your moment. Show the world that technology can save nature. That innovation can prevent extinction.
+                        Winners announced after 4:00 PM. Will you make it off the island? Results will be announced at the closing ceremony.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="electric-fence"></div>
+
+    <!-- Prizepool Section -->
+    <section class="section section-bg" id="prizepool">
+        <h2 class="section-title">THE BOUNTY</h2>
+        <p class="section-subtitle">"We spared no expense!"</p>
+        
+        <div class="movie-quote-box">
+            When they opened Disneyland in 1956, nothing worked. But they opened anyway.<br>
+            Your solution doesn't need to be perfect. It needs to work.
+        </div>
+
+        <div class="prize-grid">
+            <div class="prize-card">
+                <span class="prize-icon">🥇</span>
+                <div class="prize-rank">APEX PREDATOR</div>
+                <div class="prize-amount">₹50,000</div>
+                <p class="prize-text">Top of the food chain<br>The ultimate survivor</p>
+            </div>
+            <div class="prize-card">
+                <span class="prize-icon">🥈</span>
+                <div class="prize-rank">PACK LEADER</div>
+                <div class="prize-amount">₹30,000</div>
+                <p class="prize-text">Alpha of the hunt<br>Clever tactics win</p>
+            </div>
+            <div class="prize-card">
+                <span class="prize-icon">🥉</span>
+                <div class="prize-rank">SURVIVOR</div>
+                <div class="prize-amount">₹20,000</div>
+                <p class="prize-text">Made it to the end<br>That's impressive</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="electric-fence"></div>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">CONTROL ROOM</h2>
+        <p class="section-subtitle">"Hold onto your butts..."</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <span class="contact-icon">👨‍💼</span>
+                <h3 class="contact-name">UTKARSH LOTIYA</h3>
+                <p class="contact-role">Park Warden (Chairperson)</p>
+                <a href="tel:+919322034012" class="contact-phone">📞 +91 93220 34012</a>
+            </div>
+            <div class="contact-card">
+                <span class="contact-icon">👨‍🔬</span>
+                <h3 class="contact-name">SAMAY MEHTA</h3>
+                <p class="contact-role">Chief Scientist (VP-Technical)</p>
+                <a href="tel:+917977237204" class="contact-phone">📞 +91 79772 37204</a>
+            </div>
+            <div class="contact-card">
+                <span class="contact-icon">👨‍💻</span>
+                <h3 class="contact-name">ANEESH JOSHI</h3>
+                <p class="contact-role">Operations Manager (VP-Admin)</p>
+                <a href="tel:+917045491990" class="contact-phone">📞 +91 70454 91990</a>
+            </div>
+        </div>
+
+        <div class="danger-box" style="margin-top: 4rem;">
+            <p class="danger-text">
+                📧 EMERGENCY CONTACT<br>
+                <a href="mailto:office.djsceiete@gmail.com" class="footer-link">office.djsceiete@gmail.com</a><br><br>
+                📍 FACILITY LOCATION<br>
+                Dwarkadas J. Sanghvi College of Engineering<br>
+                Vile Parle West, Mumbai-400056
+            </p>
+        </div>
+    </section>
+
+    <div class="electric-fence"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Constant Attention Banner -->
+        <div class="footer-attention">
+            <div class="footer-attention-text">⚠ EXTINCTION IS FOREVER - ACT NOW ⚠</div>
+        </div>
+        
+        <div class="footer-content">
+            <div class="footer-logo">DJSCE IETE-ISF</div>
+            <p class="footer-text">The IETE Students' Forum of D. J. Sanghvi College of Engineering</p>
+            <p class="footer-text">
+                <a href="https://djsceietesf.wordpress.com" target="_blank" class="footer-link">Visit Our Website</a>
+            </p>
+            <p class="footer-text" style="margin-top: 2rem; color: var(--amber);">
+                "Life finds a way... and so does innovation."
+            </p>
+            <p class="footer-text" style="margin-top: 1rem; font-size: 0.9rem;">
+                Made with ❤️ and 🦖 by DJSCE IETE-ISF | © 2025
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Remove the loading screen after animation
+        setTimeout(() => {
+            document.querySelector('.loading-screen').style.display = 'none';
+        }, 5500);
+    </script>
+</body>
+</html>
